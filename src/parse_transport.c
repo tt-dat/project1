@@ -3,7 +3,10 @@
 #include <inner_parse.h>
 #include <parse_buffer.h>
 
-void parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto) {
+static void print_tcp_header(struct tcphdr*);
+static void print_udp_header(struct udphdr*);
+
+int parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto) {
 
 	size_t header_length;
 	
@@ -18,6 +21,8 @@ void parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto
 			dump_string("TCP Header:\n");
 
 			header_length = tcph->doff << 2;
+
+			if (header_length < 20 || header_length > 24) { return -1; }
 			break;
 
 		case IPPROTO_UDP:
@@ -29,24 +34,35 @@ void parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto
 
 			dump_string("UDP Header:\n");
 
-			header_length = 8;
+			header_length = sizeof(struct udphdr);
 			break;
 
-		case IPPROTO_ICMP:
-			break;
+		//case IPPROTO_ICMP:
+		//	break;
 		default:
-			dump_string("IP Payload\n");
-			dump_data(seg, seg_size);
+			if (seg_size < MAX_PRINT_SIZE) {
+				dump_string("IP Payload\n");
+				dump_data(seg, seg_size);
+			}
+			// don't process further
+			return 0;
 	}
 
 	// dump transport protocols header
 	dump_data(seg, header_length);
 
-	// TODO:check seg_size >= header_length
 	dump_string("Transport Payload\n");
+
 	unsigned char* payload = seg + header_length;
+
+	if (seg_size < header_length) {
+		return -1;
+	}
+
 	size_t payload_size = seg_size - header_length;
 	dump_data(payload, payload_size);
+
+	return 0;
 }
 
 void print_tcp_header(struct tcphdr* tcph) {

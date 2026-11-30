@@ -1,9 +1,15 @@
 #include <net.h>
 #include <libc.h>
 #include <parse.h>
+#include <display.h>
 #include <parse_buffer.h>
 
 #define PACKET_SIZE ETH_MAX_MTU
+
+size_t total = 0;
+size_t drop = 0;
+size_t success = 0;
+
 
 /* This function read raw bytes from network card
  * and call process_packet() to fill information
@@ -23,10 +29,20 @@ void sniff(int packet_socket) {
 			perror("recv error"); 
 			exit(1);
 		}
+		++total;
 
-		parse(pack, byte_reads);
+
+		int status = parse(pack, byte_reads);
+
+		if (status == -1) { ++drop; }
+		else { display(); }
 
 	}
+
+	//TODO: add exceptional event(Ctrl-C) handling
+	printf("total packet: %d\n", total);
+	printf("dropped packet: %d\n", drop);
+	printf("success packet: %d\n", total - drop);
 
 	free_parse_buffer();
 }

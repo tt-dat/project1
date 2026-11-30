@@ -1,2 +1,2 @@
-void parse(unsigned char*, size_t);
+int parse(unsigned char*, size_t);
 

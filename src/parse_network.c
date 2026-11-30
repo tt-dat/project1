@@ -3,8 +3,12 @@
 #include <inner_parse.h>
 #include <parse_buffer.h>
 
+static int check_ip_header(struct iphdr*, size_t);
+static void print_ip_header(struct iphdr*);
+static void print_ip6_header(struct ip6_hdr*);
 
-void parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t proto) {
+
+int parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t proto) {
 
 	size_t header_size;
 	uint8_t transport_proto;
@@ -14,6 +18,8 @@ void parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pr
 			packet_name = "***IPv4 Packet***";
 
 			struct iphdr* iph = (struct iphdr*)dgram;
+
+			if (!check_ip_header(iph, dgram_size)) { return -1; }
 
 			// inner_parse.header
 			print_ip_header(iph);
@@ -45,17 +51,31 @@ void parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pr
 				dump_data(dgram, dgram_size);
 
 			}
-			return;
+			return 0;
 	}
 
 	// dump header content
 	dump_data(dgram, header_size);
 
 	unsigned char* segment = dgram + header_size;
+
+	if (dgram_size < header_size) {
+		return -1;
+	}
+
 	size_t segment_size = dgram_size - header_size;
+	return parse_transport_segment(segment, segment_size, transport_proto);
 
-	parse_transport_segment(segment, segment_size, transport_proto);
+}
 
+int check_ip_header(struct iphdr* iph, size_t dgram_size) {
+	unsigned int ihl = iph->ihl;
+	uint16_t tot_len = ntohs(iph->tot_len);
+
+	// drop if encounter invalid ihl or total_length != size
+	if (ihl < 5 || ihl > 6 || tot_len != dgram_size) { return 0; }
+
+	return 1;
 }
 
 void print_ip_header(struct iphdr* iph) {
@@ -91,7 +111,6 @@ void print_ip_header(struct iphdr* iph) {
 	header_cursor += snprintf(header_cursor, MAX_PRINT_SIZE,  "\t|-Destination Address:  %s\n", d_re);
 }
 
-// TODO: // ipv6 version is reversed?
 void print_ip6_header(struct ip6_hdr* ip6_h) {
 	print_header_string("IPv6 Header\n");
 

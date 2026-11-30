@@ -3,10 +3,12 @@
 #include <inner_parse.h>
 #include <parse_buffer.h>
 
+static void print_ether_header(struct ether_header*);
+
 /* parse current level header
  * and transport payload and upper protocol to upper level
  */
-void parse_link_frame(unsigned char* frame, size_t frame_size) {
+int parse_link_frame(unsigned char* frame, size_t frame_size) {
 	packet_name = "***Ethernet packet***";
 
 	// get header
@@ -21,9 +23,15 @@ void parse_link_frame(unsigned char* frame, size_t frame_size) {
 	// move payload to upper level
 	unsigned char* datagram = frame + header_size;
 	size_t datagram_size = frame_size - header_size;
+	
+	// invalid length
+	if (frame_size < header_size) {
+		return -1;
+	}
+
 	uint16_t network_proto = ntohs(ethh->ether_type);
 
-	parse_network_datagram(datagram, datagram_size, network_proto);
+	return parse_network_datagram(datagram, datagram_size, network_proto);
 }
 
 /* TODO: * convert type number to protocol name for ip, ipv6...  * check strange protocol number                                                                 */

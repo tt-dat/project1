@@ -2,7 +2,6 @@
 #include <parse_helpers.h>
 
 
-// TODO: move dump functions to other files
 void dump_data(unsigned char* data, size_t size) {
 	for (size_t i = 0; i < size; i++) {
 		// first element of line

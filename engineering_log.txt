@@ -45,3 +45,6 @@ Week 2: Protocol Dissector/Parser
 - only print printable character, prevent hacker from inserting malicious payload with control character to manipulate terminal
 
 - never use strcpy(), sprintf(), only use memcpy(), snprintf() with limited size to avoid buffer overflow
+
+- always check payload_length to prevent process and dump invalid data
+
