@@ -3,6 +3,7 @@
 #include <inner_parse.h>
 
 
+// TODO: define struct packet_info to pass to filter() and detect()
 
 // TODO: support packet filter base on packet_name
 int parse(unsigned char* packet, size_t size) {
@@ -14,6 +15,11 @@ int parse(unsigned char* packet, size_t size) {
 
 	// remember to end string
 	*header_cursor = *dump_cursor = '\0';
+
+	// TODO: change to filter() after completing that feature
+	if (status == 0) {
+		display();
+	}
 
 	return status;
 }

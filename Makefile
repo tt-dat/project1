@@ -17,7 +17,7 @@ SRCS = $(wildcard $(SRCDIR)/*.c)
 OBJS = $(patsubst $(SRCDIR)/%.c, $(OBJDIR)/%.o, $(SRCS))
 
 
-TARGET = sniff
+TARGET = scatch
 
 
 all: $(TARGET)

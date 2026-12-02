@@ -1,7 +1,5 @@
-#include <libc.h>
 #include <net.h>
 #include <inner_parse.h>
-#include <parse_buffer.h>
 
 static void print_tcp_header(struct tcphdr*);
 static void print_udp_header(struct udphdr*);
