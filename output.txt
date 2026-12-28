@@ -1,0 +1,706 @@
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              C8:47:8C:40:20:0C
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        20 Bytes
+	|-Type of service:      0
+	|-Datagram length:      232 Bytes
+	|-Identifier:           7805
+	|-Fragmentation offset: 0
+	|-Time-to-live:         255
+	|-Upper protocol:       17
+	|-Header checksum:      0xDA51
+	|-Source Address:       192.168.1.142
+	|-Destination Address:  255.255.255.255
+UDP Packet
+	|-Source Port: 59727
+	|-Destination Port: 6667
+	|-Total length: 212
+	|-Checksum:	63507
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF C8 47 8C 40 20 0C 08 00       	.......G.@ ...
+IPv4 Header:
+    45 00 00 E8 1E 7D 00 00 FF 11 DA 51 C0 A8 01 8E 	E....}.....Q....
+    FF FF FF FF                                     	....
+UDP Header:
+    E9 4F 1A 0B 00 D4 F8 13                         	.O......
+Transport Payload
+    00 00 55 AA 00 00 00 00 00 00 00 23 00 00 00 BC 	..U........#....
+    00 00 00 00 D0 97 66 67 6F 33 69 EB 10 B5 E9 F1 	......fgo3i.....
+    32 FD 80 2A 4A 4B C6 38 97 13 63 48 AC 0E EF 5A 	2..*JK.8..cH...Z
+    CF 59 2C 06 A8 E7 5D A0 1C 84 6C 77 03 91 49 63 	.Y,...]...lw..Ic
+    52 70 64 3F 8E 55 A4 14 78 A1 B5 74 5B 05 6C 51 	Rpd?.U..x..t[.lQ
+    47 53 11 EE 72 56 F9 92 EF 0B B3 C9 94 6F 6C A8 	GS..rV.......ol.
+    E2 E1 48 53 2E 0D BC 9A 92 C3 31 72 86 EB F2 38 	..HS......1r...8
+    BE 57 97 86 21 BC 25 8D 6B 6A 75 65 97 DF 62 7E 	.W..!.%.kjue..b~
+    A4 B8 BE 65 E2 70 32 AD 0E 93 4F ED 14 48 22 C0 	...e.p2...O..H".
+    FC 23 0D 44 6F BD AC 3E 9D D4 C5 9E D6 07 7A 37 	.#.Do..>......z7
+    13 A1 F5 34 C5 F7 5C C6 9C 6A 0E 15 31 60 A1 7B 	...4..\..j..1`.{
+    C4 0A CC 9B F7 10 AA E3 02 75 84 57 04 B3 47 69 	.........u.W..Gi
+    A7 F2 18 1A CE AA CC 80 00 00 AA 55             	...........U
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    65530
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 FF FA       	...... ..E....
+Ethernet Payload:
+    73 6F 66 72 65 65 41 42 59 5A 02 00 67 00 00 00 	sofreeABYZ..g...
+    51 00 00 00 00 00 00 00 06 B6 08 5D 09 00 B0 CF 	Q..........]....
+    E8 B6 B8 32 F2 B6 CC 6F E6 B6 A8 CF E8 B6 C8 CF 	...2...o........
+    E8 B6 C4 36 F2 B6 C0 36 F2 B6 18 10 EC B6 D0 C8 	...6...6........
+    93 00 50 00 00 00 04 00 00 00 04 00 00 00 20 00 	..P........... .
+    00                                              	.
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:00
+	|-Source MAC:              0C:82:47:E0:5D:39
+	|-Type:                    38
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 00 0C 82 47 E0 5D 39 00 26       	........G.]9.&
+Ethernet Payload:
+    42 42 03 00 00 00 00 00 7F FF 0C 82 47 E0 5D 29 	BB.........G.])
+    00 00 00 00 7F FF 0C 82 47 E0 5D 29 80 03 00 00 	.......G.])....
+    14 00 02 00 02 00                               	......
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              BC:AD:AE:7D:1B:8F
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        20 Bytes
+	|-Type of service:      0
+	|-Datagram length:      300 Bytes
+	|-Identifier:           25615
+	|-Fragmentation offset: 16384
+	|-Time-to-live:         64
+	|-Upper protocol:       17
+	|-Header checksum:      0x13E2
+	|-Source Address:       192.168.1.40
+	|-Destination Address:  255.255.255.255
+UDP Packet
+	|-Source Port: 59727
+	|-Destination Port: 6667
+	|-Total length: 280
+	|-Checksum:	63903
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF BC AD AE 7D 1B 8F 08 00       	.........}....
+IPv4 Header:
+    45 00 01 2C 64 0F 40 00 40 11 13 E2 C0 A8 01 28 	E..,d.@.@......(
+    FF FF FF FF                                     	....
+UDP Header:
+    E9 4F 1A 0B 01 18 F9 9F                         	.O......
+Transport Payload
+    00 00 66 99 00 00 00 00 00 00 00 00 00 13 00 00 	..f.............
+    00 FA F8 E4 6F 98 B3 E9 17 F0 97 36 DC 8F 50 A9 	....o......6..P.
+    1E E0 19 67 6C 3E D1 F6 C8 7B 01 28 77 EB 8B 80 	...gl>...{.(w...
+    D0 6E 23 9A ED D6 12 D2 B2 FB DE 6A E8 6C D0 60 	.n#........j.l.`
+    4E 90 B0 07 4A 9D 43 7D 2A 22 13 4E 8A A0 04 7B 	N...J.C}*".N...{
+    10 0E 96 72 2D E8 C7 69 8D FD B8 39 B1 D8 0A FC 	...r-..i...9....
+    62 E0 89 C4 7C E5 CD 55 B1 9A C0 30 0D 1D FB 49 	b...|..U...0...I
+    DE 85 77 BE F6 4A 3D 8F 09 28 62 28 F9 EA DD 7A 	..w..J=..(b(...z
+    31 F3 59 C0 A5 34 75 22 C8 2E 80 5D AA 4D 3E FE 	1.Y..4u"...].M>.
+    63 B6 AF 90 53 7B 28 C3 F4 4F D4 C4 15 B8 5D 7E 	c...S{(..O....]~
+    8F 81 D4 DE 12 1D BF 36 83 EA C8 67 19 39 73 6D 	.......6...g.9sm
+    0F D3 87 46 34 FF 71 B0 B7 C1 23 99 37 29 DD 6B 	...F4.q...#.7).k
+    E3 52 F7 F5 08 62 F7 9D 0B DF 5C 5C 95 15 71 30 	.R...b....\\..q0
+    CD BB 92 70 F3 1D 28 B8 8D FB 70 E9 58 15 A4 8B 	...p..(...p.X...
+    7E 1E AB B1 F4 65 2B E6 58 73 0A EF 35 71 E5 93 	~....e+.Xs..5q..
+    E8 52 9F 98 56 F0 B4 05 73 66 14 68 A5 AA 76 9C 	.R..V...sf.h..v.
+    18 CD C0 E4 D7 F8 B0 3E D3 96 76 40 00 00 99 66 	.......>..v@...f
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              7C:AA:DE:98:22:FF
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        20 Bytes
+	|-Type of service:      0
+	|-Datagram length:      301 Bytes
+	|-Identifier:           2134
+	|-Fragmentation offset: 16384
+	|-Time-to-live:         64
+	|-Upper protocol:       17
+	|-Header checksum:      0x6F2B
+	|-Source Address:       192.168.1.151
+	|-Destination Address:  255.255.255.255
+UDP Packet
+	|-Source Port: 34183
+	|-Destination Port: 6667
+	|-Total length: 281
+	|-Checksum:	55566
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 7C AA DE 98 22 FF 08 00       	......|..."...
+IPv4 Header:
+    45 00 01 2D 08 56 40 00 40 11 6F 2B C0 A8 01 97 	E..-.V@.@.o+....
+    FF FF FF FF                                     	....
+UDP Header:
+    85 87 1A 0B 01 19 D9 0E                         	........
+Transport Payload
+    00 00 66 99 00 00 00 00 00 00 00 00 00 13 00 00 	..f.............
+    00 FB 09 7E 97 82 6C E6 E8 66 13 67 5A C7 D5 EF 	...~..l..f.gZ...
+    36 FF 81 80 78 AE 65 E7 81 A7 B8 F6 02 B1 2F F6 	6...x.e......./.
+    63 C0 E8 7E 7F B9 41 DA A0 35 54 3C F3 07 B5 8E 	c..~.A..5T<....
+    CB 0B A0 6E 23 FF 5C D8 00 AD 41 AF 63 2E C4 03 	...n#.\...A.c...
+    93 33 6D 58 8F BB CE CA 57 DD 95 C4 FE BB 21 5F 	.3mX....W.....!_
+    14 B0 1E E3 3C 3E 61 F4 AE 27 13 80 4B E7 6D D0 	....<>a..'..K.m.
+    55 18 81 D7 D3 50 7E 50 0C C6 AA 32 43 59 B3 A0 	U....P~P...2CY..
+    BA D6 22 C2 F3 C6 54 8E 82 AC 0D 6A 1D 34 5A A9 	.."...T....j.4Z.
+    F9 EC BF 16 78 22 1B F3 89 45 EC 07 10 D4 E1 CD 	....x"...E......
+    90 84 43 E5 21 95 F8 B9 EB 03 15 FE 0E 09 4C 8D 	..C.!.........L.
+    30 AD 8F 05 80 9A E5 4C 9A BA 7F D9 9C 5E 44 35 	0......L....^D5
+    5B A5 E2 7F 8E 33 55 87 6C 1C 42 43 D1 31 FF 6D 	[...3U.l.BC.1.m
+    CB BC 17 6C E1 36 28 3F 97 3C C9 7F 7F E4 75 2E 	...l.6(?.<..u.
+    45 96 D5 DB 42 DD D3 CC 03 A7 BA 19 12 79 7D D0 	E...B........y}.
+    81 D4 01 6A A7 28 4B E0 06 C1 F1 CB E4 2A 1A 59 	...j.(K......*.Y
+    71 B9 F4 C8 61 D8 2A CD 42 1F 9B 8C 35 00 00 99 	q...a.*.B...5...
+    66                                              	f
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:00
+	|-Source MAC:              0C:82:47:E0:5D:39
+	|-Type:                    38
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 00 0C 82 47 E0 5D 39 00 26       	........G.]9.&
+Ethernet Payload:
+    42 42 03 00 00 00 00 00 7F FF 0C 82 47 E0 5D 29 	BB.........G.])
+    00 00 00 00 7F FF 0C 82 47 E0 5D 29 80 03 00 00 	.......G.])....
+    14 00 02 00 02 00                               	......
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***IPv4 Packet***
+Ethernet Header
+	|-Destination MAC:         01:00:5E:00:00:FB
+	|-Source MAC:              62:16:C9:70:60:9C
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        24 Bytes
+	|-Type of service:      0
+	|-Datagram length:      32 Bytes
+	|-Identifier:           38350
+	|-Fragmentation offset: 0
+	|-Time-to-live:         1
+	|-Upper protocol:       2
+	|-Header checksum:      0xEBEE
+	|-Source Address:       192.168.1.119
+	|-Destination Address:  224.0.0.251
+
+
+*Data Dump
+Ethernet header:
+    01 00 5E 00 00 FB 62 16 C9 70 60 9C 08 00       	..^...b..p`...
+IPv4 Header:
+    46 00 00 20 95 CE 00 00 01 02 EB EE C0 A8 01 77 	F.. ...........w
+    E0 00 00 FB                                     	....
+IP Payload
+    94 04 00 00 16 00 09 04 E0 00 00 FB             	............
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              0C:82:47:E0:5D:39
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 0C 82 47 E0 5D 39 08 06       	........G.]9..
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 0C 82 47 E0 5D 39 C0 A8 	..........G.]9..
+    01 A6 FF FF FF FF FF FF C0 A8 01 01             	............
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:00
+	|-Source MAC:              0C:82:47:E0:5D:39
+	|-Type:                    38
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 00 0C 82 47 E0 5D 39 00 26       	........G.]9.&
+Ethernet Payload:
+    42 42 03 00 00 00 00 00 7F FF 0C 82 47 E0 5D 29 	BB.........G.])
+    00 00 00 00 7F FF 0C 82 47 E0 5D 29 80 03 00 00 	.......G.])....
+    14 00 02 00 02 00                               	......
+
+
+
+***IPv4 Packet***
+Ethernet Header
+	|-Destination MAC:         01:00:5E:00:00:01
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        24 Bytes
+	|-Type of service:      192
+	|-Datagram length:      32 Bytes
+	|-Identifier:           43802
+	|-Fragmentation offset: 0
+	|-Time-to-live:         1
+	|-Upper protocol:       2
+	|-Header checksum:      0xD752
+	|-Source Address:       192.168.1.1
+	|-Destination Address:  224.0.0.1
+
+
+*Data Dump
+Ethernet header:
+    01 00 5E 00 00 01 20 BE B4 45 F0 89 08 00       	..^... ..E....
+IPv4 Header:
+    46 C0 00 20 AB 1A 00 00 01 02 D7 52 C0 A8 01 01 	F.. .......R....
+    E0 00 00 01                                     	....
+IP Payload
+    94 04 00 00 11 64 EE 9B 00 00 00 00             	.....d......
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              DC:DA:0C:4D:8A:8C
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        20 Bytes
+	|-Type of service:      0
+	|-Datagram length:      432 Bytes
+	|-Identifier:           44996
+	|-Fragmentation offset: 0
+	|-Time-to-live:         255
+	|-Upper protocol:       17
+	|-Header checksum:      0x4862
+	|-Source Address:       192.168.1.110
+	|-Destination Address:  255.255.255.255
+UDP Packet
+	|-Source Port: 1900
+	|-Destination Port: 2021
+	|-Total length: 412
+	|-Checksum:	8473
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF DC DA 0C 4D 8A 8C 08 00       	.........M....
+IPv4 Header:
+    45 00 01 B0 AF C4 00 00 FF 11 48 62 C0 A8 01 6E 	E.........Hb...n
+    FF FF FF FF                                     	....
+UDP Header:
+    07 6C 07 E5 01 9C 21 19                         	.l....!.
+Transport Payload
+    4E 4F 54 49 46 59 20 2A 20 48 54 54 50 2F 31 2E 	NOTIFY * HTTP/1.
+    31 0D 0A 48 4F 53 54 3A 20 32 33 39 2E 32 35 35 	1..HOST: 239.255
+    2E 32 35 35 2E 32 35 30 3A 31 39 30 30 0D 0A 53 	.255.250:1900..S
+    65 72 76 65 72 3A 20 55 50 6E 50 2F 31 2E 30 0D 	erver: UPnP/1.0.
+    0A 4C 6F 63 61 74 69 6F 6E 3A 20 31 39 32 2E 31 	.Location: 192.1
+    36 38 2E 31 2E 31 31 30 0D 0A 4E 54 3A 20 75 72 	68.1.110..NT: ur
+    6E 3A 62 61 6D 62 75 6C 61 62 2D 63 6F 6D 3A 64 	n:bambulab-com:d
+    65 76 69 63 65 3A 33 64 70 72 69 6E 74 65 72 3A 	evice:3dprinter:
+    31 0D 0A 55 53 4E 3A 20 30 33 39 31 39 43 34 36 	1..USN: 03919C46
+    32 36 30 34 35 38 36 0D 0A 43 61 63 68 65 2D 43 	2604586..Cache-C
+    6F 6E 74 72 6F 6C 3A 20 6D 61 78 2D 61 67 65 3D 	ontrol: max-age=
+    31 38 30 30 0D 0A 44 65 76 4D 6F 64 65 6C 2E 62 	1800..DevModel.b
+    61 6D 62 75 2E 63 6F 6D 3A 20 4E 32 53 0D 0A 44 	ambu.com: N2S..D
+    65 76 4E 61 6D 65 2E 62 61 6D 62 75 2E 63 6F 6D 	evName.bambu.com
+    3A 20 5A 65 6E 6F 0D 0A 44 65 76 53 69 67 6E 61 	: Zeno..DevSigna
+    6C 2E 62 61 6D 62 75 2E 63 6F 6D 3A 20 2D 35 38 	l.bambu.com: -58
+    0D 0A 44 65 76 43 6F 6E 6E 65 63 74 2E 62 61 6D 	..DevConnect.bam
+    62 75 2E 63 6F 6D 3A 20 63 6C 6F 75 64 0D 0A 44 	bu.com: cloud..D
+    65 76 42 69 6E 64 2E 62 61 6D 62 75 2E 63 6F 6D 	evBind.bambu.com
+    3A 20 6F 63 63 75 70 69 65 64 0D 0A 44 65 76 73 	: occupied..Devs
+    65 63 6C 69 6E 6B 2E 62 61 6D 62 75 2E 63 6F 6D 	eclink.bambu.com
+    3A 20 73 65 63 75 72 65 0D 0A 44 65 76 56 65 72 	: secure..DevVer
+    73 69 6F 6E 2E 62 61 6D 62 75 2E 63 6F 6D 3A 20 	sion.bambu.com: 
+    30 31 2E 30 39 2E 30 30 2E 30 30 0D 0A 44 65 76 	01.09.00.00..Dev
+    43 61 70 2E 62 61 6D 62 75 2E 63 6F 6D 3A 20 31 	Cap.bambu.com: 1
+    0D 0A 0D 0A                                     	....
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              C8:47:8C:40:20:0C
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        20 Bytes
+	|-Type of service:      0
+	|-Datagram length:      232 Bytes
+	|-Identifier:           7806
+	|-Fragmentation offset: 0
+	|-Time-to-live:         255
+	|-Upper protocol:       17
+	|-Header checksum:      0xDA50
+	|-Source Address:       192.168.1.142
+	|-Destination Address:  255.255.255.255
+UDP Packet
+	|-Source Port: 59727
+	|-Destination Port: 6667
+	|-Total length: 212
+	|-Checksum:	63507
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF C8 47 8C 40 20 0C 08 00       	.......G.@ ...
+IPv4 Header:
+    45 00 00 E8 1E 7E 00 00 FF 11 DA 50 C0 A8 01 8E 	E....~.....P....
+    FF FF FF FF                                     	....
+UDP Header:
+    E9 4F 1A 0B 00 D4 F8 13                         	.O......
+Transport Payload
+    00 00 55 AA 00 00 00 00 00 00 00 23 00 00 00 BC 	..U........#....
+    00 00 00 00 D0 97 66 67 6F 33 69 EB 10 B5 E9 F1 	......fgo3i.....
+    32 FD 80 2A 4A 4B C6 38 97 13 63 48 AC 0E EF 5A 	2..*JK.8..cH...Z
+    CF 59 2C 06 A8 E7 5D A0 1C 84 6C 77 03 91 49 63 	.Y,...]...lw..Ic
+    52 70 64 3F 8E 55 A4 14 78 A1 B5 74 5B 05 6C 51 	Rpd?.U..x..t[.lQ
+    47 53 11 EE 72 56 F9 92 EF 0B B3 C9 94 6F 6C A8 	GS..rV.......ol.
+    E2 E1 48 53 2E 0D BC 9A 92 C3 31 72 86 EB F2 38 	..HS......1r...8
+    BE 57 97 86 21 BC 25 8D 6B 6A 75 65 97 DF 62 7E 	.W..!.%.kjue..b~
+    A4 B8 BE 65 E2 70 32 AD 0E 93 4F ED 14 48 22 C0 	...e.p2...O..H".
+    FC 23 0D 44 6F BD AC 3E 9D D4 C5 9E D6 07 7A 37 	.#.Do..>......z7
+    13 A1 F5 34 C5 F7 5C C6 9C 6A 0E 15 31 60 A1 7B 	...4..\..j..1`.{
+    C4 0A CC 9B F7 10 AA E3 02 75 84 57 04 B3 47 69 	.........u.W..Gi
+    A7 F2 18 1A CE AA CC 80 00 00 AA 55             	...........U
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    65530
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 FF FA       	...... ..E....
+Ethernet Payload:
+    73 6F 66 72 65 65 41 42 59 5A 02 00 F0 B6 44 46 	sofreeABYZ....DF
+    F2 B6 08 5D 09 00 A0 86 93 00 B8 32 F2 B6 CC 6F 	...].......2...o
+    E6 B6 98 86 93 00 B8 86 93 00 C4 36 F2 B6 C0 36 	...........6...6
+    F2 B6 18 10 EC B6 D0 C8 93 00 50 00 00 00 04 00 	..........P.....
+    00 00 04 00 00 00 20 00 00 00 00 00 00 00 00 00 	...... .........
+    00                                              	.
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              BC:AD:AE:7D:1B:8F
+	|-Type:                    2048
+IPv4 Header
+	|-Version:              4
+	|-Header length:        20 Bytes
+	|-Type of service:      0
+	|-Datagram length:      300 Bytes
+	|-Identifier:           25855
+	|-Fragmentation offset: 16384
+	|-Time-to-live:         64
+	|-Upper protocol:       17
+	|-Header checksum:      0x12F2
+	|-Source Address:       192.168.1.40
+	|-Destination Address:  255.255.255.255
+UDP Packet
+	|-Source Port: 59727
+	|-Destination Port: 6667
+	|-Total length: 280
+	|-Checksum:	26340
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF BC AD AE 7D 1B 8F 08 00       	.........}....
+IPv4 Header:
+    45 00 01 2C 64 FF 40 00 40 11 12 F2 C0 A8 01 28 	E..,d.@.@......(
+    FF FF FF FF                                     	....
+UDP Header:
+    E9 4F 1A 0B 01 18 66 E4                         	.O....f.
+Transport Payload
+    00 00 66 99 00 00 00 00 00 00 00 00 00 13 00 00 	..f.............
+    00 FA 2E DD C1 53 D1 D9 C2 C1 A1 30 DD 3F ED 0F 	.....S.....0.?..
+    E7 84 03 11 D8 86 DB 97 1F 55 2A 78 71 A4 A4 FB 	.........U*xq...
+    70 14 F2 CB B1 B5 AD F4 46 22 A2 6A 52 54 27 7D 	p.......F".jRT'}
+    94 47 6C 16 F8 32 7B 11 57 A2 7A 65 49 B4 96 B2 	.Gl..2{.W.zeI...
+    18 89 07 21 24 25 C0 BD A7 BD F8 B7 D9 35 F3 7A 	...!$%.......5.z
+    F7 79 24 2E D2 98 FC 23 19 3A 37 4D 35 11 FB 4F 	.y$....#.:7M5..O
+    34 79 CF 74 5E DE A6 75 52 93 E9 4B A6 BC E4 8A 	4y.t^..uR..K....
+    A1 8A 70 6F 4A C1 56 F2 FB 7A 14 96 33 C3 7B 73 	..poJ.V..z..3.{s
+    D8 5E 63 31 A8 2B D1 7F 11 C5 B4 E8 D2 01 B2 EA 	.^c1.+.........
+    21 54 71 86 E7 35 C6 1A 37 A5 A4 77 E3 5F 73 21 	!Tq..5..7..w._s!
+    DE DC AA 86 4A 54 48 0B 50 60 A5 25 A6 3C C5 17 	....JTH.P`.%.<..
+    51 BB 3B 44 1F 9B 69 0A 27 43 9A 3F 0A B5 2A 98 	Q.;D..i.'C.?..*.
+    89 F5 57 69 1C 06 42 F7 E7 C7 7F C5 70 28 24 12 	..Wi..B....p($.
+    4C 45 5B 4B BB 4F C6 B8 2D 30 43 DE 8C 85 9C 53 	LE[K.O..-0C....S
+    97 6C FD BE DF D3 CB 47 1A E3 02 C1 09 10 3C 0E 	.l.....G......<.
+    B5 64 58 42 C6 5F 4C 6F 6D B7 48 4B 00 00 99 66 	.dXB._Lom.HK...f
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:00
+	|-Source MAC:              0C:82:47:E0:5D:39
+	|-Type:                    38
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 00 0C 82 47 E0 5D 39 00 26       	........G.]9.&
+Ethernet Payload:
+    42 42 03 00 00 00 00 00 7F FF 0C 82 47 E0 5D 29 	BB.........G.])
+    00 00 00 00 7F FF 0C 82 47 E0 5D 29 80 03 00 00 	.......G.])....
+    14 00 02 00 02 00                               	......
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:13
+	|-Source MAC:              0C:82:47:E0:5D:29
+	|-Type:                    35130
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 13 0C 82 47 E0 5D 29 89 3A       	........G.]).:
+Ethernet Payload:
+    00 00 00 01 DF 28 00 C0 01 00 06 0C 82 47 E0 61 	.....(.......G.a
+    F1 0B 00 1B 00 03 7F 65 65 61 73 79 6D 65 73 68 	......eeasymesh
+    00 00 00 00 00 00 00 00 00 0A 00 00 00 00 00 0B 	................
+    00 2C 00 03 7F 62 00 00 00 00 00 00 00 00 00 00 	.,..b..........
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 	................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 	................
+    00                                              	.
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         FF:FF:FF:FF:FF:FF
+	|-Source MAC:              20:BE:B4:45:F0:89
+	|-Type:                    2054
+
+
+*Data Dump
+Ethernet header:
+    FF FF FF FF FF FF 20 BE B4 45 F0 89 08 06       	...... ..E....
+Ethernet Payload:
+    00 01 08 00 06 04 00 01 20 BE B4 45 F0 89 C0 A8 	........ ..E....
+    01 01 00 00 00 00 00 00 C0 A8 01 6C 00 00 00 00 	...........l....
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00       	..............
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:13
+	|-Source MAC:              0C:82:47:E0:5D:29
+	|-Type:                    35130
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 13 0C 82 47 E0 5D 29 89 3A       	........G.]).:
+Ethernet Payload:
+    00 00 00 01 DC 32 00 C0 01 00 06 0C 82 47 E0 5D 	.....2.......G.]
+    29 0B 00 1B 00 03 7F 65 65 61 73 79 6D 65 73 68 	).....eeasymesh
+    00 00 00 00 00 00 00 00 00 0A 00 00 00 00 00 0B 	................
+    00 2C 00 03 7F 62 00 00 00 00 00 00 00 00 00 00 	.,..b..........
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 	................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 	................
+    00                                              	.
+
+
+
+***Ethernet packet***
+Ethernet Header
+	|-Destination MAC:         01:80:C2:00:00:13
+	|-Source MAC:              0C:82:47:E0:5D:29
+	|-Type:                    35130
+
+
+*Data Dump
+Ethernet header:
+    01 80 C2 00 00 13 0C 82 47 E0 5D 29 89 3A       	........G.]).:
+Ethernet Payload:
+    00 00 00 01 DC 32 00 C0 01 00 06 0C 82 47 E0 5D 	.....2.......G.]
+    29 0B 00 1B 00 03 7F 65 65 61 73 79 6D 65 73 68 	).....eeasymesh
+    00 00 00 00 00 00 00 00 00 0A 00 00 00 00 00 0B 	................
+    00 2C 00 03 7F 62 00 00 00 00 00 00 00 00 00 00 	.,..b..........
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 	................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 	................
+    00                                              	.
+
+
+
+***UDP Packet
+Ethernet Header
+	|-Destination MAC:         F

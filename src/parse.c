@@ -8,6 +8,7 @@
 // TODO: support packet filter base on packet_name
 int parse(unsigned char* packet, size_t size) {
 	// initialize buffers for writing
+	// set size to 0 without clearing previous content
 	header_cursor = header_info;
 	dump_cursor = dump_info;
 
@@ -18,7 +19,7 @@ int parse(unsigned char* packet, size_t size) {
 
 	// TODO: change to filter() after completing that feature
 	if (status == 0) {
-		display();
+		//display();
 	}
 
 	return status;

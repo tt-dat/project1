@@ -6,8 +6,6 @@
 
 #define NOBODY 65534
 
-/* TODO: * implement argument passing and help * output redirection with flag -o (use freopen)
- */
 
 void help_exit();
 
