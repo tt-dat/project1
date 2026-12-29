@@ -1,3 +1,4 @@
+#include <signal.h>
 #include <net.h>
 #include <libc.h>
 #include <parse.h>
@@ -11,11 +12,23 @@ size_t drop = 0;
 size_t success = 0;
 
 
-/* This function read raw bytes from network card
- * and call process_packet() to fill information
+// Terminal the program when encoutering a Ctrl-C
+static void catch_sigint(int signal) {
+	printf("total packet: %d\n", total);
+	printf("dropped packet: %d\n", drop);
+	printf("success packet: %d\n", total - drop);
+
+	free_parse_buffer();
+	
+	exit(0);
+}
+
+/* This function READ RAW BYTES from network card
+ * and call parse() to fill information
  * then output the result
  */
 void sniff(int packet_socket) {
+	signal(SIGINT, catch_sigint);
 	
 	unsigned char pack[PACKET_SIZE];
 
@@ -39,11 +52,5 @@ void sniff(int packet_socket) {
 
 	}
 
-	//TODO: add exceptional event(Ctrl-C) handling
-	printf("total packet: %d\n", total);
-	printf("dropped packet: %d\n", drop);
-	printf("success packet: %d\n", total - drop);
-
-	free_parse_buffer();
 }
 
