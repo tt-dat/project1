@@ -14,10 +14,9 @@
 
 After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgid() to make process non-root (Least Privilege Principle)
 
-
 # Week 2: Protocol Dissector/Parser
 
-## Function:
+## Function
 
 - In general, compiler will make alignment for struct so that the access to the memory is efficent, `__attribute__ ((__packed__))` in definition of `struct ether_header` tell compiler to preserve the "packed" structure, not to pad additional bit. It ensure that it will comply with the data transmited from network
 
@@ -41,7 +40,6 @@ After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgi
 - Use `snprintf()` to write to temporary buffer to:
     - Decrease I/O operation(compared to `nprintf`, `fnprintf`...)
     - Manipulate the order of the output(what is printed first, next, last...)
-
 
 ## Security
 
