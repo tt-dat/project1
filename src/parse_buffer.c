@@ -14,3 +14,8 @@ void alloc_parse_buffer() {
 	dump_info = malloc(INFO_SIZE);
 }
 
+void free_parse_buffer() {
+	free(header_info);
+	free(dump_info);
+}
+

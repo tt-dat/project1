@@ -11,6 +11,7 @@
  */
 int init_socket() {
 
+	// CREATE PACKET SOCKET
 	// socket_type: SOCK_RAW to include Link-layer header
 	// ETH_P_ALL match all protocol
 	int packet_socket = socket(AF_PACKET, SOCK_RAW, htons(ETH_P_ALL));
@@ -20,7 +21,18 @@ int init_socket() {
 	}
 
 
-	// bind this socket with an interface
+	/* struct sockaddr_ll {
+	* 	unsigned short  sll_family;		
+	* 	__be16      sll_protocol;
+	* 	int     sll_ifindex;
+	* 	unsigned short  sll_hatype;
+	* 	unsigned char   sll_pkttype;
+	* 	unsigned char   sll_halen;
+	* 	unsigned char   sll_addr[8];
+	* };
+	*/
+
+	// BIND this socket with an interface
 	struct sockaddr_ll s_addr;
 	memset(&s_addr, 0, sizeof(s_addr));		// initialize before use
 	s_addr.sll_family = AF_PACKET;			// same as packet_socket
@@ -41,11 +53,23 @@ int init_socket() {
 	pk_mr.mr_ifindex = if_nametoindex(NETWORK_INTERFACE);
 	pk_mr.mr_type = PACKET_MR_PROMISC; //turn on Promiscuous mode
 	socklen_t optlen = sizeof(struct packet_mreq);
+
 									  
-	// Set option for socket
+	// SET OPTION for socket
 	// Setsockopt will make kernel turn off Promiscuous automatically 
 	// after close the socket
 	// ioctl not
+	
+	/*  Prototype: int setsockopt(int socket, int level, int option_name,
+           const void *option_value, socklen_t option_len);
+
+		Argument:
+			socket
+			level	// at what protocol level should option resides
+		
+	*/
+
+	// Reference: man 7 packet, man 7 setsockopt
 	int set_status = setsockopt(packet_socket, SOL_PACKET, PACKET_ADD_MEMBERSHIP, &pk_mr, optlen);
 	if (set_status == -1) {
 		perror("Cannot' set socket option");

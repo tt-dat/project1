@@ -18,7 +18,7 @@ int main(int argc, char *argv[]) {
 		help_exit();
 	}
 
-	// show help if argv[] include -h flag
+	// show help if argv[] includes -h flag
 	for (int i = 1; i < argc; ++i) {
 		if (!strcmp(argv[i], "-h")) {
 			usage();

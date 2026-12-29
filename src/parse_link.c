@@ -34,7 +34,6 @@ int parse_link_frame(unsigned char* frame, size_t frame_size) {
 	return parse_network_datagram(datagram, datagram_size, network_proto);
 }
 
-/* TODO: * convert type number to protocol name for ip, ipv6...  * check strange protocol number                                                                 */
 void print_ether_header(struct ether_header* ethh) {
 
 	print_header_string("Ethernet Header\n");
