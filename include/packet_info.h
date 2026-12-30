@@ -1,3 +1,4 @@
+#include <stdint.h>
 
 #define PROTOCOLS_SIZE 256
 // define protocols' number
@@ -21,8 +22,10 @@
 // Detection Engine only need this info, Filter need all to display to monitor
 struct packet_info {
 	unsigned char protocols[PROTOCOLS_SIZE];
-	unsigned int src_ip, dst_ip;
+	uint32_t src_ip, dst_ip;
 	unsigned char tcp_flags[FLAGS_SIZE];
-}
+};
 
-struct packet_info pack_in;
+extern struct packet_info pack_info;
+
+

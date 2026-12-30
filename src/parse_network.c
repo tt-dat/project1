@@ -2,6 +2,7 @@
 #include <net.h>
 #include <inner_parse.h>
 #include <parse_buffer.h>
+#include <packet_info.h>
 
 static int check_ip_header(struct iphdr*, size_t);
 static void print_ip_header(struct iphdr*);
@@ -16,8 +17,12 @@ int parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pro
 	switch (proto) {
 		case ETHERTYPE_IP:	// IPv4 packet	
 			packet_name = "***IPv4 Packet***";
+			pack_info.protocols[IPV4_P] = 1;
 
 			struct iphdr* iph = (struct iphdr*)dgram;
+			pack_info.src_ip = ntohl(iph->saddr);
+			pack_info.dst_ip = ntohl(iph->daddr);
+
 
 			if (!check_ip_header(iph, dgram_size)) { return -1; }
 
@@ -33,6 +38,7 @@ int parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pro
 
 		case ETHERTYPE_IPV6:	// IPv6 packet
 			packet_name = "***IPv6 Packet***";
+			pack_info.protocols[IPV6_P] = 1;
 
 			struct ip6_hdr* ip6_h = (struct ip6_hdr*)dgram;
 

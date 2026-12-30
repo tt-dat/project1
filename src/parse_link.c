@@ -2,6 +2,7 @@
 #include <net.h>
 #include <inner_parse.h>
 #include <parse_buffer.h>
+#include <packet_info.h>
 
 static void print_ether_header(struct ether_header*);
 
@@ -10,6 +11,7 @@ static void print_ether_header(struct ether_header*);
  */
 int parse_link_frame(unsigned char* frame, size_t frame_size) {
 	packet_name = "***Ethernet packet***";
+	pack_info.protocols[ETHERNET_P] = 1;
 
 	// get header
 	struct ether_header* ethh = (struct ether_header*)frame;

@@ -23,8 +23,7 @@ After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgi
 - Every field in every struct with more than one byte must use `ntohs()`, `ntohl()` to translate Network Byte Order to Host Byte Order before use
 
 ## Design
-
-- Use shared buffer to assemble packets' info, which reduce excessive function arguments passing
+- Use global variable like `header_info` to avoid excessive argument parsing(at the cost of readability at first)
 
 - Each layer chooses implementation of different protocols from field pushed by lower layer(upper level protocol is included in lower level header)
 
@@ -49,4 +48,10 @@ After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgi
 - never use `strcpy()`, `sprintf()`, only use `memcpy()`, `snprintf()` with **limited size** to avoid **buffer overflow**
 
 - always check payload length to prevent processing and dumping invalid data
+
+## Learn
+
+- The differences of **Declaration** and **Definition**:
+    - **Declaration**: only declare variables' name and type, safe to appear multiple times(eg: `int x; int add(int x, int y)`)
+    - **Definition**: allocate memory or emit function code(eg: `int x = 5;`), must comply **One Definition Rule(ODR)**
 
