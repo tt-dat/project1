@@ -1,0 +1,28 @@
+
+#define PROTOCOLS_SIZE 256
+// define protocols' number
+#define ETHERNET_P 0
+#define IPV4_P 64
+#define IPV6_P 65
+#define TCP_P 128
+#define UDP_P 129
+
+
+#define FLAGS_SIZE 6
+
+#define URG 0 
+#define ACK 1
+#define PSH 2
+#define RST 3
+#define SYN 4
+#define FIN 5
+
+// keep minimal, separate this with header_info and dump_info
+// Detection Engine only need this info, Filter need all to display to monitor
+struct packet_info {
+	unsigned char protocols[PROTOCOLS_SIZE];
+	unsigned int src_ip, dst_ip;
+	unsigned char tcp_flags[FLAGS_SIZE];
+}
+
+struct packet_info pack_in;
