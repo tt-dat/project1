@@ -2,11 +2,13 @@
 
 #define PROTOCOLS_SIZE 256
 // define protocols' number
-#define ETHERNET_P 0
+#define INVALID_P 0
+#define ETHERNET_P 1
 #define IPV4_P 64
 #define IPV6_P 65
 #define TCP_P 128
 #define UDP_P 129
+#define ALL_P 255
 
 
 #define FLAGS_SIZE 6
