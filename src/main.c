@@ -9,11 +9,13 @@
 
 unsigned int proto_filter;
 unsigned int addr_filter;
+char* network_interface = "wlan0";
 
 
-void parse_args(int, char**);
-int parse_proto(char*);
-void help_exit();
+static void parse_args(int, char**);
+static void arg_missing_check(int, int, char*);
+static unsigned int parse_proto(char*);
+static void help_exit();
 
 int main(int argc, char *argv[]) {
 
@@ -70,10 +72,7 @@ void parse_args(int argc, char*argv[]) {
 		switch (flag[1]) {
 			// redirect output file
 			case 'o':
-				if (arg_idx >= argc) { 
-					fprintf(stderr, "<ofile> for -o flag wasn't specified\n\n");
-					exit(1);
-				}
+				arg_missing_check(argc, arg_idx, "<ofile> for -o flag is missing");
 
 				char* ofile = argv[arg_idx++];
 
@@ -88,10 +87,7 @@ void parse_args(int argc, char*argv[]) {
 
 			// parse protocol to be displayed 
 			case 'p':
-				if (arg_idx >= argc) {
-					fprintf(stderr, "<protocol> for -p flag wasn't specified\n\n");
-					exit(1);
-				}
+				arg_missing_check(argc, arg_idx, "<protocol> for -p flag is missing");
 
 				char* proto_str = argv[arg_idx++];
 				int proto_filter = parse_proto(proto_str);
@@ -104,8 +100,26 @@ void parse_args(int argc, char*argv[]) {
 
 				break;
 
-			
+			// parse ip_address to be displayed
+			case 'a':
+				arg_missing_check(argc, arg_idx, "<address> for -a flag is missing");
 
+				char* ip_str = argv[arg_idx++];
+				
+				// translate presentation to network byte order value
+				int status = inet_pton(AF_INET, ip_str, &addr_filter);
+				if (status == -1) {
+					fprintf(stderr, "The specified IP address is invalid\n");
+					exit(1);
+				}
+
+				break;
+
+			case 'i':
+				arg_missing_check(argc, arg_idx, "<interface> for -i flag is missing");
+
+				network_interface = argv[arg_idx++];
+				
 			default:
 				fprintf(stderr, "Unknown flag: %s\n\n", flag);
 				help_exit();
@@ -130,7 +144,7 @@ unsigned int parse_proto(char* proto_str) {
 	if (!strcmp(proto_str, "ETHER") || !strcmp(proto_str, "ETHERNET")) {
 		return ETHERNET_P;
 	}
-	if (!strcmp(proto_str, "IP")! || !strcmp(proto_str, "IPV4")) {
+	if (!strcmp(proto_str, "IP") || !strcmp(proto_str, "IPV4")) {
 		return IPV4_P;
 	} 
 	if (!strcmp(proto_str, "IPV6")) {
@@ -146,6 +160,12 @@ unsigned int parse_proto(char* proto_str) {
 	return INVALID_P;
 }
 
+void arg_missing_check(int argc, int arg_idx, char* msg) {
+	if (arg_idx >= argc) {
+		fprintf(stderr, "%s\n", msg);
+		exit(1);
+	}
+}
 
 void help_exit() {
 	fprintf(stderr, "Run with -h for more information\n\n");

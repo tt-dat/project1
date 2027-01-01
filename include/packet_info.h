@@ -24,7 +24,7 @@
 // Detection Engine only need this info, Filter need all to display to monitor
 struct packet_info {
 	unsigned char protocols[PROTOCOLS_SIZE];
-	uint32_t src_ip, dst_ip;
+	uint32_t src_ip, dst_ip;	// in Network Byte Order
 	unsigned char tcp_flags[FLAGS_SIZE];
 };
 

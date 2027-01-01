@@ -20,8 +20,11 @@ int parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pro
 			pack_info.protocols[IPV4_P] = 1;
 
 			struct iphdr* iph = (struct iphdr*)dgram;
-			pack_info.src_ip = ntohl(iph->saddr);
-			pack_info.dst_ip = ntohl(iph->daddr);
+
+			// Network Byte Order is used to advoid unnecessary transfomation
+			// translation is required only when we must display the warning log
+			pack_info.src_ip = iph->saddr;
+			pack_info.dst_ip = iph->daddr;
 
 
 			if (!check_ip_header(iph, dgram_size)) { return -1; }
