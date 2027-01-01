@@ -28,7 +28,7 @@ SCAN:
 
 . <br>
 ├─ README.md   <br>
-├─ MAKEFILE   % To build from source <br>
+├─ Makefile   % To build from source <br>
 ├─ ENGINEERING_LOG.md   % Log trade-offs, hard-learned lessons     <br>
 ├─ src                  <br>
 └─ include            <br>

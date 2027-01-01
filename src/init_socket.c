@@ -1,7 +1,7 @@
 #include <net.h>
 #include <libc.h>
+#include <main.h>
 
-#define NETWORK_INTERFACE "wlan0"
 
 /* 
  * This function will create a PACKET_SOCKET to capture all Link-layer packets
@@ -37,7 +37,8 @@ int init_socket() {
 	memset(&s_addr, 0, sizeof(s_addr));		// initialize before use
 	s_addr.sll_family = AF_PACKET;			// same as packet_socket
 	s_addr.sll_protocol = htons(ETH_P_ALL); // capture all packet from link-layer
-	s_addr.sll_ifindex = if_nametoindex(NETWORK_INTERFACE);	// get interface
+	// network_interface from main.h
+	s_addr.sll_ifindex = if_nametoindex(network_interface);	// get interface
 	socklen_t addrlen = sizeof(struct sockaddr_ll);
 	
 	int bind_status = bind(packet_socket, (const struct sockaddr*)&s_addr, addrlen);

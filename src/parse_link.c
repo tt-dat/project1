@@ -11,7 +11,7 @@ static void print_ether_header(struct ether_header*);
  */
 int parse_link_frame(unsigned char* frame, size_t frame_size) {
 	packet_name = "***Ethernet packet***";
-	pack_info.protocols[ETHERNET_P] = 1;
+	add_pack_info_proto(ETHERNET_P);
 
 	// get header
 	struct ether_header* ethh = (struct ether_header*)frame;

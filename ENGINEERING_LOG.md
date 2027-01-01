@@ -8,8 +8,6 @@
 
 - Program should run with `sudo` because it need `CAP_NET_RAW` capability at user namespace to govern it's network namespace
 
-- With 802.11(Wifi) frame, driver will replace it header with a artificial ethernet header with same information
-
 ## Security
 
 After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgid() to make process non-root (Least Privilege Principle)
@@ -32,6 +30,8 @@ After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgi
 - Packet type is updated at each layer, and the last update(highest layer recognized) will be chosen
 
 - Because flow label in IPv6 is 20 bytes, not a multiply of 8, so it is packed into union with version field
+
+- Filter module and Detection module use Network Byte Order address to avoid overhead of translating to Host Byte Order
 
 ## Performance
 

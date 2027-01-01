@@ -8,7 +8,7 @@
 #define NOBODY 65534
 
 unsigned int proto_filter;
-unsigned int addr_filter;
+uint32_t addr_filter;
 char* network_interface = "wlan0";
 
 

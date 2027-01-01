@@ -17,15 +17,11 @@ int parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pro
 	switch (proto) {
 		case ETHERTYPE_IP:	// IPv4 packet	
 			packet_name = "***IPv4 Packet***";
-			pack_info.protocols[IPV4_P] = 1;
 
 			struct iphdr* iph = (struct iphdr*)dgram;
 
-			// Network Byte Order is used to advoid unnecessary transfomation
-			// translation is required only when we must display the warning log
-			pack_info.src_ip = iph->saddr;
-			pack_info.dst_ip = iph->daddr;
-
+			add_packet_info_proto(IPV4_P);
+			add_packet_info_addresses(iph);
 
 			if (!check_ip_header(iph, dgram_size)) { return -1; }
 
@@ -41,7 +37,7 @@ int parse_network_datagram(unsigned char* dgram, size_t dgram_size, uint16_t pro
 
 		case ETHERTYPE_IPV6:	// IPv6 packet
 			packet_name = "***IPv6 Packet***";
-			pack_info.protocols[IPV6_P] = 1;
+			add_packet_info_proto(IPV6_P);
 
 			struct ip6_hdr* ip6_h = (struct ip6_hdr*)dgram;
 

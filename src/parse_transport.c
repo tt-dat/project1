@@ -13,11 +13,11 @@ int parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto)
 	switch (proto) {
 		case IPPROTO_TCP:
 			packet_name = "***TCP Packet***";
-			pack_info.protocols[TCP_P] = 1;
 
 			struct tcphdr* tcph = (struct tcphdr*)seg;
-			// update packet_info flags
-			update_tcp_flags(tcph);
+
+			add_packet_info_proto(TCP_P);
+			add_packet_info_flags(tcph);
 			
 			print_tcp_header(tcph);
 
@@ -30,7 +30,7 @@ int parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto)
 
 		case IPPROTO_UDP:
 			packet_name = "***UDP Packet";
-			pack_info.protocols[UDP_P] = 1;
+			add_packet_info_proto(UDP_P);
 
 			struct udphdr* udph = (struct udphdr*)seg;
 
@@ -41,8 +41,6 @@ int parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto)
 			header_length = sizeof(struct udphdr);
 			break;
 
-		//case IPPROTO_ICMP:
-		//	break;
 		default:
 			if (seg_size < MAX_PRINT_SIZE) {
 				dump_string("IP Payload\n");
@@ -69,14 +67,6 @@ int parse_transport_segment(unsigned char* seg, size_t seg_size, uint16_t proto)
 	return 0;
 }
 
-void update_tcp_flags(struct tcphdr* tcph) {
-	pack_info.tcp_flags[URG] = tcph->urg;
-	pack_info.tcp_flags[ACK] = tcph->ack;
-	pack_info.tcp_flags[PSH] = tcph->psh;
-	pack_info.tcp_flags[RST] = tcph->rst;
-	pack_info.tcp_flags[SYN] = tcph->syn;
-	pack_info.tcp_flags[FIN] = tcph->fin;
-}
 
 void print_tcp_header(struct tcphdr* tcph) {
 	print_header_string("TCP Packet\n");
