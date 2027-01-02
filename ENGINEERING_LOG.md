@@ -55,3 +55,4 @@ After creating Packet Socket need CAP_NET_RAW capability, use setuid() and setgi
     - **Declaration**: only declare variables' name and type, safe to appear multiple times(eg: `int x; int add(int x, int y)`)
     - **Definition**: allocate memory or emit function code(eg: `int x = 5;`), must comply **One Definition Rule(ODR)**
 
+# Week 3: Implement Port Scanner and Scan Detection Mechanism

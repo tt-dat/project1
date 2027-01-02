@@ -9,7 +9,7 @@
 
 unsigned int proto_filter;
 uint32_t addr_filter;
-char* network_interface = "wlan0";
+char* NETWORK_INTERFACE = "wlan0";
 
 
 static void parse_args(int, char**);
@@ -118,7 +118,7 @@ void parse_args(int argc, char*argv[]) {
 			case 'i':
 				arg_missing_check(argc, arg_idx, "<interface> for -i flag is missing");
 
-				network_interface = argv[arg_idx++];
+				NETWORK_INTERFACE = argv[arg_idx++];
 				
 			default:
 				fprintf(stderr, "Unknown flag: %s\n\n", flag);

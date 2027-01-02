@@ -10,12 +10,12 @@
 #define ALL_P 34
 
 
-#define URG 0 
-#define ACK 1
-#define PSH 2
-#define RST 3
-#define SYN 4
-#define FIN 5
+#define URG 5 
+#define ACK 4
+#define PSH 3
+#define RST 2
+#define SYN 1
+#define FIN 0
 
 
 
@@ -29,4 +29,10 @@ struct packet_info {
 
 extern struct packet_info pack_info;
 
+
+void add_packet_info_proto(unsigned int);
+
+void add_packet_info_addresses(struct iphdr*);
+
+void add_packet_info_flags(struct tcphdr*);
 
