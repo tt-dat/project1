@@ -39,11 +39,11 @@ void dump_data(unsigned char* data, size_t size) {
 
 
 void dump_string(const char* string) {
-	dump_cursor += snprintf(dump_cursor, MAX_PRINT_SIZE, string);
+	dump_cursor += snprintf(dump_cursor, MAX_PRINT_SIZE, "%s", string);
 }
 
 void print_header_string(const char* string) {
-	header_cursor += snprintf(header_cursor, MAX_PRINT_SIZE, string);
+	header_cursor += snprintf(header_cursor, MAX_PRINT_SIZE, "%s", string);
 }
 
 
