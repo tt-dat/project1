@@ -19,4 +19,8 @@ void add_packet_info_flags(struct tcphdr* tcph) {
 	pack_info.tcp_flags = tcph->th_flags; 
 }
 
+int check_include_proto(unsigned int proto) {
+	return (pack_info.protos | proto) == 1;
+}
+
 

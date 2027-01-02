@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <net.h>
 
 // define protocols' number
 #define INVALID_P 0
@@ -35,4 +36,7 @@ void add_packet_info_proto(unsigned int);
 void add_packet_info_addresses(struct iphdr*);
 
 void add_packet_info_flags(struct tcphdr*);
+
+// return 1 if packet include filter protocol, otherwise return 0
+int check_include_proto(unsigned int proto);
 

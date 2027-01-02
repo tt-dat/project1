@@ -4,12 +4,12 @@
 int filter() {
 
 	// current packet didn't contain filter protocol in it's protocol stack
-	if (proto_filter != ALL_P && pack_info.tcp_flags[proto_filter] == 0) {
+	if (proto_filter != ALL_P && check_include_proto(proto_filter) == 0) {
 		return -1;
 	}
 
 	// current packet didn't contain filter address
-	if (pack_info.src_ip != addr_filter || pack_info.dst_ip != addr_filter) {
+	if (addr_filter != 0 && (pack_info.src_ip != addr_filter || pack_info.dst_ip != addr_filter)) {
 		return -1;
 	} 
 
